@@ -1,83 +1,214 @@
-# Eventora - Full-Stack Event Booking Platform
+# Eventora – Full-Stack Event Booking Platform
 
-Eventora is a full-stack MERN application that allows users to seamlessly browse, register, and pay natively without any third party tools. It features an administrative dashboard for event organizers to create and manage free and paid events. All bookings can be managed manually by an admin to handle payments directly.
+Eventora is a full-stack MERN application designed to simplify event discovery, registration, and booking management. Users can explore events, request tickets, and track their booking status, while administrators can manage events, verify bookings, and monitor platform activity through an admin dashboard.
+
+The platform supports both free and paid events, with OTP-based verification and manual booking approval.
 
 ## Features
-- **User Authentication**: Secure login & registration with JWT and bcrypt.
-- **2FA OTP Verification**: 
-  - Mandatory Email OTP to activate your account upon Registration (or delayed login attempts).
-  - Mandatory Email OTP to finalize and secure event ticket booking.
-- **Role-Based Access**: 
-  - **Admin**: Create, edit, and delete events. Confirm and reject all incoming booking requests, mark them as 'Paid' or 'Not Paid'. Access is strictly locked to database-flagged users only.
-  - **User**: Browse events, submit ticket booking requests via OTP, view personal dashboard pending status, and cancel bookings.
-- **Event Management**: Create free and paid events with detailed descriptions, external image URLs, dates, categories, and seating capacity.
-- **Smart Booking System**:
-  - Mandatory 2FA OTP to authorize a booking request.
-  - All booking requests (both free and paid) enter a secure 'Pending' queue for Admin verification.
-  - Seat availability accurately updates and securely validates against overbooking logic.
-- **Admin Analytics Dashboard**: Track live data such as Pending Requests, Total Revenue, and Total Confirmed Paid Clients directly from the admin panel.
-- **Email Notifications**: Automated email delivery upon successful booking confirmation using Nodemailer.
-- **Sleek UI/UX**: Built entirely with React, Tailwind CSS, and polished with micro-interactions.
+
+### Authentication & Security
+- Secure user registration and login using JWT and bcrypt.
+- Email OTP verification during registration.
+- OTP verification for secure event booking requests.
+- Role-based access control for users and administrators.
+
+### User Features
+- Browse available events.
+- View event details, dates, categories, and ticket availability.
+- Request tickets for free and paid events.
+- Track pending and confirmed booking requests.
+- Cancel bookings.
+
+### Admin Features
+- Create, update, and delete events.
+- Manage incoming booking requests.
+- Approve or reject booking requests.
+- Update payment status.
+- Monitor pending bookings, revenue, and confirmed paid bookings through the admin dashboard.
+
+### Event & Booking Management
+- Support for free and paid events.
+- Event descriptions, categories, dates, images, and seating capacity.
+- Booking requests require OTP verification.
+- Pending booking requests are reviewed by administrators.
+- Seat availability is validated to help prevent overbooking.
+
+### Additional Features
+- Automated email notifications using Nodemailer.
+- Responsive user interface built with React and Tailwind CSS.
+- Interactive UI with smooth transitions and micro-interactions.
 
 ---
 
-## 🚀 Setup Instructions
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Authentication | JWT, bcrypt |
+| Email Services | Nodemailer |
+| Development Tools | Git, GitHub, VS Code, Postman |
+
+---
+
+## Project Structure
+
+```text
+Eventora-MERN/
+│
+├── client/                  # React frontend
+│   ├── public/
+│   ├── src/
+│   └── package.json
+│
+├── server/                  # Node.js and Express backend
+│   ├── routes/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
+│
+├── Eventora_Postman_Collection.json
+├── dfd.png
+├── fc.png
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## Getting Started
+
+Follow these instructions to run Eventora locally.
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
-You will also need a MongoDB database (e.g., [MongoDB Atlas Free Tier](https://www.mongodb.com/cloud/atlas/register)).
 
-### 1. Environment Variables Configuration
-Navigate to `server/.env` and fill in the necessary keys:
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/)
+- npm (comes with Node.js)
+- A MongoDB database (local MongoDB or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas))
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ashwanisingh63905/Eventora-MERN.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Eventora-MERN
+```
+
+### 2. Install Dependencies
+
+Install the root dependencies:
+
+```bash
+npm install
+```
+
+Install the frontend and backend dependencies:
+
+```bash
+npm run install:all
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `server` directory.
+
+Add the following variables:
+
 ```env
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=supersecretjwtkey_eventora
-EMAIL_USER=your_gmail_address
-EMAIL_PASS=your_gmail_app_password
+JWT_SECRET=your_jwt_secret
+EMAIL_USER=your_email_address
+EMAIL_PASS=your_email_app_password
 PORT=5000
 ```
-> **Note**: For `EMAIL_PASS`, you need to generate an "App Password" from your Google Account settings, standard passwords won't work due to 2FA.
 
-### 2. Run from Outer Folder (Single Terminal)
-You can now manage both backend and frontend from the project root:
+**Important:**
+- Replace the MongoDB URI with your own database connection string.
+- Use a secure secret for `JWT_SECRET`.
+- For Gmail, generate an App Password and use it as `EMAIL_PASS`.
+- Never upload your `.env` file or expose your credentials publicly.
+
+### 4. Run the Application
+
+From the project root directory, execute:
 
 ```bash
-# from Eventora root
-npm install
-npm run install:all
 npm run dev
 ```
 
-- `npm run dev` starts both `server` and `client` together using `concurrently`.
-- `npm run dev:all` installs dependencies (server + client) and starts both in one command.
-- `npm run start` runs backend `start` + frontend `preview` together.
+This starts both the frontend and backend using `concurrently`.
 
-### 3. Install Dependencies
-Open two separate terminals for the backend and frontend.
+**Default local addresses:**
 
-**Backend Terminal:**
-```bash
-cd server
-npm install --legacy-peer-deps
-```
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:5000`
 
-**Frontend Terminal:**
-```bash
-cd client
-npm install
-```
+### Alternative: Run Frontend and Backend Separately
 
-### 4. Run the Application Local Servers
-**Run Backend:**
+If you prefer separate terminals:
+
+**Backend:**
+
 ```bash
 cd server
 npm run dev
 ```
-*(Server will run on `http://localhost:5000`)*
 
-**Run Frontend:**
+**Frontend:**
+
 ```bash
 cd client
 npm run dev
 ```
-*(Client will run on a local port provided by Vite, typically `http://localhost:5173`)*
+
+---
+
+## Available Root Commands
+
+| Command | Description |
+|---|---|
+| `npm run install:all` | Installs frontend and backend dependencies |
+| `npm run dev` | Starts frontend and backend together |
+| `npm run dev:server` | Starts the backend |
+| `npm run dev:client` | Starts the frontend |
+| `npm run build` | Builds the frontend |
+| `npm run lint` | Runs frontend linting |
+| `npm run start` | Starts the backend and frontend preview |
+
+---
+
+## API Testing
+
+An exported Postman collection is included in the repository:
+
+```text
+Eventora_Postman_Collection.json
+```
+
+Import this file into Postman to explore and test the available API requests.
+
+---
+
+## Acknowledgements
+
+This project is maintained as a fork of the original Eventora MERN repository.
+
+Original repository:
+https://github.com/ShivaMani02/Eventora-MERN
+
+The project has been forked and is being maintained with further local setup, documentation, and development changes.
+
+---
+
+## License
+
+Refer to the original repository's license for applicable usage and distribution terms.
